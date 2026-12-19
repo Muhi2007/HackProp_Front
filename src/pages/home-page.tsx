@@ -42,11 +42,14 @@ function renderQuickActionIcon(id: string) {
   }
 }
 
+const QUICK_ACTIONS_BG_SRC = '/src/assets/images/account_header_background_1797668458935.jpg';
+
 export function HomePage() {
   const navigate = useNavigate();
   const [activePromo, setActivePromo] = useState<PromoShortcut | null>(null);
   const [activeQuickAction, setActiveQuickAction] = useState<QuickActionItem | null>(null);
   const [topUpOpen, setTopUpOpen] = useState(false);
+  const [quickBgFailed, setQuickBgFailed] = useState(false);
 
   const handlePromoClick = (promo: PromoShortcut) => {
     if (promo.route) {
@@ -91,12 +94,34 @@ export function HomePage() {
           </div>
         </section>
 
-        {/* Translucent purple quick actions panel */}
+        {/* Quick actions panel reusing account header artwork with darker overlay */}
         <section
           aria-label="Quick actions"
-          className="rounded-[1.25rem] border border-[var(--border-strong)]/60 bg-[var(--bg-glass-purple)] p-2 backdrop-blur-sm"
+          className="relative overflow-hidden rounded-[1.25rem] border border-[var(--border-strong)]/55 bg-[#130D20] p-2 shadow-[var(--shadow-card)]"
         >
-          <div className="grid grid-cols-3 gap-2">
+          {/* Decorative flowing wave artwork (reused asset) */}
+          {!quickBgFailed && (
+            <img
+              src={QUICK_ACTIONS_BG_SRC}
+              alt=""
+              aria-hidden="true"
+              referrerPolicy="no-referrer"
+              onError={() => setQuickBgFailed(true)}
+              className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover object-bottom opacity-65 brightness-90 sm:object-center"
+            />
+          )}
+
+          {/* Slightly darker purple readability overlay preserving flowing details */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#180E2E]/78 via-[#261548]/64 to-[#1A1238]/68"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0F0A1A]/28 via-transparent to-[#0F0A1A]/38"
+          />
+
+          <div className="relative z-10 grid grid-cols-3 gap-2">
             {QUICK_ACTIONS.map((action) => (
               <button
                 key={action.id}
@@ -104,7 +129,7 @@ export function HomePage() {
                 onClick={() => setActiveQuickAction(action)}
                 className="flex min-h-[74px] flex-col items-center justify-center gap-2 rounded-xl px-2 py-2.5 text-center transition-colors hover:bg-white/10 active:scale-[0.98]"
               >
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/10 backdrop-blur-xs">
                   {renderQuickActionIcon(action.id)}
                 </span>
                 <span className="text-xs font-semibold leading-tight text-white">

@@ -13,10 +13,10 @@ const NAV_ITEMS = [
 export function BottomNavigation() {
   return (
     <nav
-      aria-label="Primary mobile navigation"
-      className="fixed bottom-0 left-0 right-0 z-40 border-t border-[var(--border-subtle)] bg-[#110E17]/95 backdrop-blur-md pb-safe lg:hidden"
+      aria-label="Primary mobile and tablet navigation"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--border-subtle)] bg-[#110E17]/95 backdrop-blur-md pb-safe min-[1025px]:hidden"
     >
-      <div className="mx-auto grid max-w-lg grid-cols-5 items-end px-1 pt-1.5">
+      <div className="mx-auto grid max-w-2xl grid-cols-5 items-end px-2 pt-1.5">
         {NAV_ITEMS.map(({ to, label, icon: Icon, end, isPrimary }) => {
           if (isPrimary) {
             return (

@@ -42,14 +42,16 @@ export function AppNavigation({ children }: AppNavigationProps) {
   };
 
   return (
-    <div className="min-h-dvh bg-[var(--bg-main)] text-[var(--text-primary)] lg:flex">
-      <div className="flex min-h-dvh flex-1 flex-col lg:pr-[72px]">
-        <main className="mx-auto w-full max-w-6xl flex-1 pb-24 lg:px-8 lg:py-7 lg:pb-12">
-          {children}
-        </main>
+    <>
+      <div className="min-h-dvh bg-[var(--bg-main)] text-[var(--text-primary)] min-[1025px]:flex">
+        <div className="flex min-h-dvh flex-1 flex-col min-[1025px]:pl-[72px]">
+          <main className="mx-auto w-full max-w-6xl flex-1 pb-[calc(5.75rem+env(safe-area-inset-bottom))] min-[1025px]:px-8 min-[1025px]:py-7 min-[1025px]:pb-12">
+            {children}
+          </main>
+        </div>
       </div>
 
-      {/* Desktop Animated Expandable Right-Side Icon Rail */}
+      {/* Desktop Animated Expandable Left-Side Icon Rail (viewport-fixed, >1024px) */}
       <aside
         aria-label="Desktop navigation rail"
         data-expanded={isExpanded ? 'true' : 'false'}
@@ -58,10 +60,10 @@ export function AppNavigation({ children }: AppNavigationProps) {
         onFocus={() => setFocused(true)}
         onBlur={handleBlur}
         className={cn(
-          'az-rail-transition hidden lg:fixed lg:inset-y-0 lg:right-0 lg:z-40 lg:flex lg:flex-col lg:overflow-hidden lg:border-l lg:border-[var(--border-card)] lg:py-5',
+          'az-rail-transition hidden min-[1025px]:fixed min-[1025px]:top-0 min-[1025px]:bottom-0 min-[1025px]:left-0 min-[1025px]:right-auto min-[1025px]:z-40 min-[1025px]:flex min-[1025px]:flex-col min-[1025px]:overflow-hidden min-[1025px]:border-r min-[1025px]:border-[var(--border-card)] min-[1025px]:py-5',
           isExpanded
-            ? 'lg:w-[244px] lg:bg-[#120F1A]/96 lg:backdrop-blur-md lg:shadow-[-18px_0_42px_rgba(0,0,0,0.52)]'
-            : 'lg:w-[72px] lg:bg-[var(--bg-sidebar)]'
+            ? 'min-[1025px]:w-[244px] min-[1025px]:bg-[#120F1A]/96 min-[1025px]:backdrop-blur-md min-[1025px]:shadow-[18px_0_42px_rgba(0,0,0,0.52)]'
+            : 'min-[1025px]:w-[72px] min-[1025px]:bg-[var(--bg-sidebar)]'
         )}
       >
         {/* Top Official Logo + Toggle Button */}
@@ -193,9 +195,9 @@ export function AppNavigation({ children }: AppNavigationProps) {
             className="flex min-h-[44px] w-full items-center rounded-xl border border-[var(--border-card)] bg-white/[0.03] px-3 py-2 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:bg-white/[0.08] hover:text-white overflow-hidden"
           >
             {pinnedExpanded ? (
-              <ChevronRight className="h-5 w-5 shrink-0" aria-hidden="true" />
-            ) : (
               <ChevronLeft className="h-5 w-5 shrink-0" aria-hidden="true" />
+            ) : (
+              <ChevronRight className="h-5 w-5 shrink-0" aria-hidden="true" />
             )}
             <span
               className={cn(
@@ -211,8 +213,8 @@ export function AppNavigation({ children }: AppNavigationProps) {
         </div>
       </aside>
 
-      {/* Mobile Bottom Navigation (Unchanged) */}
+      {/* Mobile & Tablet Fixed Bottom Navigation (<=1024px) */}
       <BottomNavigation />
-    </div>
+    </>
   );
 }
