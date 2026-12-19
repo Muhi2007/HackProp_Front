@@ -1,0 +1,6 @@
+{
+  "name": "Azercell",
+  "description": "Responsive mobile telecommunications web application for managing prepaid balance, tariff offers, usage allowances, and assistant support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

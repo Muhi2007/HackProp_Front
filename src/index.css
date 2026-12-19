@@ -1,0 +1,223 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --bg-main: #09080C;
+  --bg-sidebar: #0F0D14;
+  --bg-card: #231F2D;
+  --bg-card-hover: #2A2536;
+  --bg-card-muted: #181421;
+  --bg-glass-purple: rgba(128, 57, 232, 0.16);
+  --bg-glass-purple-hover: rgba(128, 57, 232, 0.26);
+
+  --accent-primary: #8039E8;
+  --accent-primary-hover: #9050F0;
+  --accent-secondary: #5265E8;
+  --accent-soft: rgba(128, 57, 232, 0.2);
+
+  --header-from: #6E28D9;
+  --header-via: #5B2FD6;
+  --header-to: #3F51DC;
+
+  --text-primary: #FFFFFF;
+  --text-secondary: #C5C1CF;
+  --text-muted: #9892A6;
+
+  --border-subtle: rgba(168, 139, 250, 0.16);
+  --border-strong: rgba(128, 57, 232, 0.45);
+  --border-card: rgba(255, 255, 255, 0.08);
+
+  --radius-card: 1.25rem;
+  --radius-panel: 1rem;
+  --radius-button: 0.875rem;
+
+  --shadow-card: 0 8px 30px rgba(0, 0, 0, 0.28);
+  --shadow-accent: 0 8px 24px rgba(128, 57, 232, 0.34);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  :focus-visible {
+    outline: 2px solid #A78BFA;
+    outline-offset: 2px;
+  }
+}
+
+.az-header-gradient {
+  background: linear-gradient(135deg, var(--header-from) 0%, var(--header-via) 52%, var(--header-to) 100%);
+}
+
+.az-primary-gradient {
+  background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+}
+
+.az-primary-gradient:hover {
+  background: linear-gradient(135deg, #8B48EE 0%, #5F71ED 100%);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.pb-safe-lg {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+@keyframes azFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes azBarGrow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes azDotPulse {
+  0%, 80%, 100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade-up {
+  animation: azFadeUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-bar-grow {
+  transform-origin: left center;
+  animation: azBarGrow 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.typing-dot {
+  animation: azDotPulse 1.2s infinite ease-in-out both;
+}
+
+.typing-dot:nth-child(2) {
+  animation-delay: 0.16s;
+}
+
+.typing-dot:nth-child(3) {
+  animation-delay: 0.32s;
+}
+
+@keyframes azAiBreathingGlow {
+  0%, 100% {
+    box-shadow:
+      0 0 0 1px rgba(196, 181, 253, 0.34),
+      0 0 14px rgba(128, 57, 232, 0.34),
+      0 4px 16px rgba(82, 101, 232, 0.24);
+  }
+  50% {
+    box-shadow:
+      0 0 0 1px rgba(221, 214, 254, 0.6),
+      0 0 22px rgba(128, 57, 232, 0.56),
+      0 6px 24px rgba(82, 101, 232, 0.38);
+  }
+}
+
+.az-ai-glow {
+  animation: azAiBreathingGlow 3.2s ease-in-out infinite;
+  transition: box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.az-ai-glow:hover {
+  box-shadow:
+    0 0 0 1.5px rgba(237, 233, 254, 0.78),
+    0 0 26px rgba(128, 57, 232, 0.68),
+    0 6px 28px rgba(82, 101, 232, 0.48);
+  filter: brightness(1.03);
+}
+
+.az-ai-glow:active {
+  filter: brightness(0.97);
+}
+
+.az-rail-transition {
+  transition: width 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.az-rail-label {
+  transition: opacity 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-bar-grow,
+  .typing-dot,
+  .az-ai-glow {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .az-ai-glow {
+    box-shadow:
+      0 0 0 1px rgba(196, 181, 253, 0.42),
+      0 0 14px rgba(128, 57, 232, 0.34);
+  }
+
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.az-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.az-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.az-scroll::-webkit-scrollbar-thumb {
+  background: rgba(197, 193, 207, 0.22);
+  border-radius: 9999px;
+}
+
+.az-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(197, 193, 207, 0.36);
+}
