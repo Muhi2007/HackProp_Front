@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   calculatePercentage,
+  calculateRemaining,
+  calculateRemainingPercentage,
   formatCurrency,
   formatTariffPrice,
   formatUsageRatio,
@@ -32,6 +34,26 @@ test('calculatePercentage guards against zero, negative, and overflow values', (
   assert.equal(calculatePercentage(-10, 100), 0);
   assert.equal(calculatePercentage(150, 100), 100);
   assert.equal(calculatePercentage(Number.NaN, 100), 0);
+});
+
+test('calculateRemaining and calculateRemainingPercentage compute ring gauge values safely', () => {
+  assert.equal(
+    calculateRemaining(CURRENT_TARIFF.usage.internet.used, CURRENT_TARIFF.usage.internet.total),
+    1.35
+  );
+  assert.equal(
+    calculateRemainingPercentage(
+      CURRENT_TARIFF.usage.internet.used,
+      CURRENT_TARIFF.usage.internet.total
+    ),
+    45
+  );
+  assert.equal(calculateRemaining(CURRENT_TARIFF.usage.calls.used, CURRENT_TARIFF.usage.calls.total), 1);
+  assert.equal(calculateRemaining(CURRENT_TARIFF.usage.sms.used, CURRENT_TARIFF.usage.sms.total), 0);
+  assert.equal(
+    calculateRemainingPercentage(CURRENT_TARIFF.usage.sms.used, CURRENT_TARIFF.usage.sms.total),
+    0
+  );
 });
 
 test('currency and price formatting match specification', () => {

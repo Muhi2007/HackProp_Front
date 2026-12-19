@@ -6,11 +6,17 @@ export type SocialAppId =
   | 'facebook'
   | 'tiktok';
 
+export type PackageArtVariant = 'violet' | 'indigo' | 'magenta';
+
 export interface AccountProfile {
   accountType: 'Prepaid' | 'Postpaid';
+  displayName?: string;
+  initials: string;
+  statusLabel: string;
   maskedPhoneNumber: string;
   currencySymbol: string;
   mainBalance: number;
+  creditHintLabel: string;
   currentTariffId: string;
   notificationsCount: number;
 }
@@ -33,6 +39,10 @@ export interface PaymentDetailItem {
 export interface CurrentTariffDetails {
   id: string;
   name: string;
+  price?: number;
+  currencySymbol?: string;
+  periodLabel?: string;
+  activationSummary?: string;
   renewalSummary: string;
   statusLabel: string;
   accountBadge: string;
@@ -40,6 +50,7 @@ export interface CurrentTariffDetails {
     socialMedia: UsageMetric;
     internet: UsageMetric;
     calls: UsageMetric;
+    sms: UsageMetric;
   };
   paymentDetails: PaymentDetailItem[];
   managementOptions: TariffManagementOption[];
@@ -63,6 +74,7 @@ export interface TariffOffer {
   calls: string;
   sms?: string;
   socialApps?: SocialAppId[];
+  artVariant?: PackageArtVariant;
 }
 
 export interface PromoShortcut {
@@ -104,4 +116,25 @@ export interface BenefitOffer {
   title: string;
   category: string;
   description: string;
+  badgeText?: string;
+  artVariant?: PackageArtVariant;
+}
+
+export interface InternetPackageItem {
+  id: string;
+  title: string;
+  validity: string;
+  price: number;
+  currencySymbol: string;
+  description: string;
+}
+
+export interface DigitalAppItem {
+  id: string;
+  title: string;
+  subtitle: string;
+  startingPrice: string;
+  accentFrom: string;
+  accentTo: string;
+  glyph: 'delivery' | 'cloud' | 'music';
 }

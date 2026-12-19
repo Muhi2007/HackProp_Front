@@ -7,8 +7,6 @@
 
   /* Core surfaces */
   --bg-main: #09080C;
-  --bg-sidebar: #0F0D14;
-  --bg-sidebar-expanded: rgba(18, 15, 26, 0.96);
   --bg-bottom-nav: rgba(17, 14, 23, 0.95);
   --bg-footer: #0F0D14;
   --bg-sticky-bar: rgba(9, 8, 12, 0.92);
@@ -106,7 +104,6 @@
   --radius-button: 0.875rem;
   --shadow-card: 0 8px 30px rgba(0, 0, 0, 0.28);
   --shadow-accent: 0 8px 24px rgba(128, 57, 232, 0.34);
-  --shadow-rail-expanded: 18px 0 42px rgba(0, 0, 0, 0.52);
   --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.58);
   --focus-ring: #A78BFA;
   --ring-offset: #110E17;
@@ -128,8 +125,6 @@
 
   /* Core surfaces */
   --bg-main: #F7F5FA;
-  --bg-sidebar: #FFFFFF;
-  --bg-sidebar-expanded: rgba(255, 255, 255, 0.96);
   --bg-bottom-nav: rgba(255, 255, 255, 0.95);
   --bg-footer: #FFFFFF;
   --bg-sticky-bar: rgba(247, 245, 250, 0.94);
@@ -227,12 +222,11 @@
   --radius-button: 0.875rem;
   --shadow-card: 0 4px 20px rgba(33, 26, 43, 0.06);
   --shadow-accent: 0 8px 22px rgba(113, 56, 200, 0.24);
-  --shadow-rail-expanded: 18px 0 42px rgba(33, 26, 43, 0.12);
   --shadow-modal: 0 24px 64px rgba(33, 26, 43, 0.18);
   --focus-ring: #7138C8;
   --ring-offset: #FFFFFF;
 
-  /* Bottom & Rail Nav */
+  /* Bottom Nav */
   --nav-active-text: #5E28B5;
   --nav-active-icon: #7138C8;
   --nav-primary-ring: #8955D8;
@@ -451,18 +445,6 @@ html.az-theme-transition [role="dialog"] {
   filter: brightness(0.97);
 }
 
-.az-rail-transition {
-  transition: width 300ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 220ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.az-rail-label {
-  transition: opacity 200ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
 .az-checkbox {
   appearance: none;
   border-radius: 5px;
@@ -509,4 +491,215 @@ html.az-theme-transition [role="dialog"] {
 
 .az-scroll {
   -webkit-overflow-scrolling: touch;
+}
+
+/* Desktop-only Kabinetim design system (>= 1025px = DESKTOP_BP).
+   Zero base/mobile/tablet styles are altered above. */
+@media (min-width: 1025px) {
+  :root,
+  [data-theme="dark"] {
+    --bg-page: #000000;
+    --bg-header: #2B1A86;
+    --surface-card: #211F2E;
+    --surface-card-hover: #28253A;
+    --surface-quick-panel: #5A3E9C;
+    --border-subtle-kab: rgba(255, 255, 255, 0.08);
+    --border-outline: rgba(255, 255, 255, 0.28);
+    --kab-text-primary: #FFFFFF;
+    --kab-text-secondary: #B9B4C7;
+    --kab-text-muted: #8D879B;
+    --brand-purple: #7C3FE4;
+    --brand-purple-2: #8F55F0;
+    --gradient-brand: linear-gradient(90deg, #6D35D6, #8E55F0);
+    --kab-link: #9B7CF3;
+    --badge-bg: #D5CAF7;
+    --badge-text: #4B2AA8;
+    --positive: #55C23A;
+    --kab-track: #3D3A4A;
+    --bar-internet: linear-gradient(90deg, #3F7BF0, #5B6BF0);
+    --bar-calls: linear-gradient(90deg, #7C3FE4, #8F55F0);
+    --banner-tan: linear-gradient(135deg, #8A7358, #BDAF98);
+    --banner-wheel: linear-gradient(110deg, #8070E0 0%, #6A9FE6 55%, #40D4F0 100%);
+    --banner-lavender: linear-gradient(110deg, #9370E8, #AB90F2);
+    --kab-shadow-card: 0 8px 24px rgba(0, 0, 0, 0.35);
+    --kab-radius-card: 16px;
+    --kab-radius-tile: 14px;
+    --kab-radius-pill: 999px;
+    --kab-pill-muted-bg: #2A2A33;
+    --kab-bubble-assistant: #2B283B;
+    --kab-input-bg: #2B283B;
+    --kab-tx-icon-bg: #D9D0F5;
+    --kab-tx-icon-fg: #4B2AA8;
+    --kab-footer-bg: #000000;
+    --kab-focus-ring: #A78BFA;
+    --kab-dropdown-shadow: 0 18px 48px rgba(0, 0, 0, 0.52);
+  }
+
+  [data-theme="light"] {
+    --bg-page: #F4F1FA;
+    --bg-header: #2B1A86;
+    --surface-card: #FFFFFF;
+    --surface-card-hover: #F8F5FD;
+    --surface-quick-panel: rgba(255, 255, 255, 0.18);
+    --border-subtle-kab: #E7E1F0;
+    --border-outline: rgba(30, 24, 48, 0.2);
+    --kab-text-primary: #1E1830;
+    --kab-text-secondary: #5F5870;
+    --kab-text-muted: #716A80;
+    --brand-purple: #7C3FE4;
+    --brand-purple-2: #8F55F0;
+    --gradient-brand: linear-gradient(90deg, #6D35D6, #8E55F0);
+    --kab-link: #6D3FD0;
+    --badge-bg: #E9E1FA;
+    --badge-text: #5B34B8;
+    --positive: #2E8B1E;
+    --kab-track: #E6E0EE;
+    --bar-internet: linear-gradient(90deg, #3F7BF0, #5B6BF0);
+    --bar-calls: linear-gradient(90deg, #7C3FE4, #8F55F0);
+    --banner-tan: linear-gradient(135deg, #8A7358, #BDAF98);
+    --banner-wheel: linear-gradient(110deg, #8070E0 0%, #6A9FE6 55%, #40D4F0 100%);
+    --banner-lavender: linear-gradient(110deg, #9370E8, #AB90F2);
+    --kab-shadow-card: 0 6px 20px rgba(43, 26, 134, 0.08);
+    --kab-radius-card: 16px;
+    --kab-radius-tile: 14px;
+    --kab-radius-pill: 999px;
+    --kab-pill-muted-bg: #ECE8F4;
+    --kab-bubble-assistant: #F1ECF9;
+    --kab-input-bg: #F6F3FC;
+    --kab-tx-icon-bg: #E9E1FA;
+    --kab-tx-icon-fg: #4B2AA8;
+    --kab-footer-bg: #F4F1FA;
+    --kab-focus-ring: #6D35D6;
+    --kab-dropdown-shadow: 0 14px 40px rgba(43, 26, 134, 0.16);
+  }
+
+  .kab-page {
+    background-color: var(--bg-page);
+    color: var(--kab-text-primary);
+  }
+
+  .kab-container {
+    width: min(1040px, calc(100% - 96px));
+    margin-inline: auto;
+  }
+
+  .kab-card {
+    background-color: var(--surface-card);
+    border: 1px solid var(--border-subtle-kab);
+    border-radius: var(--kab-radius-card);
+    box-shadow: var(--kab-shadow-card);
+  }
+
+  .kab-btn-gradient {
+    background: var(--gradient-brand);
+    color: #FFFFFF;
+    border-radius: var(--kab-radius-pill);
+    transition: background-color 120ms ease, filter 120ms ease;
+  }
+
+  .kab-btn-gradient:hover {
+    filter: brightness(1.06);
+  }
+
+  .kab-btn-outline {
+    background-color: transparent;
+    border: 1.5px solid var(--brand-purple);
+    color: var(--kab-text-primary);
+    border-radius: var(--kab-radius-pill);
+    transition: background-color 120ms ease, color 120ms ease;
+  }
+
+  .kab-btn-outline:hover {
+    background-color: rgba(124, 63, 228, 0.12);
+  }
+
+  .kab-list-row {
+    transition: background-color 120ms ease;
+  }
+
+  .kab-list-row:hover {
+    background-color: var(--surface-card-hover);
+  }
+
+  .kab-tab {
+    transition: background-color 120ms ease, color 120ms ease;
+  }
+
+  @keyframes kabDrawerSlideIn {
+    from {
+      transform: translateX(100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes kabBackdropFadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes kabDropdownFadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .kab-drawer-enter {
+    animation: kabDrawerSlideIn 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .kab-backdrop-enter {
+    animation: kabBackdropFadeIn 160ms ease both;
+  }
+
+  .kab-dropdown-enter {
+    animation: kabDropdownFadeIn 120ms ease both;
+  }
+
+  .kab-skip-link {
+    position: fixed;
+    left: 16px;
+    top: -100px;
+    z-index: 100;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background-color: #FFFFFF;
+    color: #2B1A86;
+    font-size: 14px;
+    font-weight: 700;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  }
+
+  .kab-skip-link:focus {
+    top: 16px;
+    outline: 2px solid #7C3FE4;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kab-drawer-enter,
+    .kab-backdrop-enter,
+    .kab-dropdown-enter {
+      animation: none !important;
+      transform: none !important;
+      opacity: 1 !important;
+    }
+
+    .kab-btn-gradient,
+    .kab-btn-outline,
+    .kab-list-row,
+    .kab-tab {
+      transition: none !important;
+    }
+  }
 }

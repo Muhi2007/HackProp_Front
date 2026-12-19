@@ -2,6 +2,8 @@ import type {
   AccountProfile,
   BenefitOffer,
   CurrentTariffDetails,
+  DigitalAppItem,
+  InternetPackageItem,
   PromoShortcut,
   QuickActionItem,
   RecentTransaction,
@@ -53,9 +55,12 @@ export const SOCIAL_APP_META: Record<
 
 export const DEMO_ACCOUNT: AccountProfile = {
   accountType: 'Prepaid',
+  initials: 'AZ',
+  statusLabel: 'Active',
   maskedPhoneNumber: '+994 50 ••• •• 47',
   currencySymbol: '₼',
   mainBalance: 0.47,
+  creditHintLabel: 'SimKredit available',
   currentTariffId: 'gencol8',
   notificationsCount: 2,
 };
@@ -63,6 +68,10 @@ export const DEMO_ACCOUNT: AccountProfile = {
 export const CURRENT_TARIFF: CurrentTariffDetails = {
   id: 'gencol8',
   name: 'Gencol8',
+  price: 8,
+  currencySymbol: '₼',
+  periodLabel: '30 days',
+  activationSummary: '02.01.2024',
   renewalSummary: '1 January, 00:00',
   statusLabel: 'CURRENT TARIFF',
   accountBadge: 'PREPAID',
@@ -88,6 +97,13 @@ export const CURRENT_TARIFF: CurrentTariffDetails = {
       used: 499,
       total: 500,
       unit: 'minutes',
+    },
+    sms: {
+      id: 'sms',
+      label: 'SMS',
+      used: 0,
+      total: 0,
+      unit: 'SMS',
     },
   },
   paymentDetails: [
@@ -131,6 +147,12 @@ export const CURRENT_TARIFF: CurrentTariffDetails = {
 /**
  * Supplied tariff offers data ONLY — no invented benefits added.
  */
+export const PACKAGE_ARTWORK = {
+  violet: '/images/package-art-violet.webp',
+  indigo: '/images/package-art-indigo.webp',
+  magenta: '/images/package-art-magenta.webp',
+} as const;
+
 export const TARIFF_OFFERS: TariffOffer[] = [
   {
     id: 'digimax-10gb',
@@ -142,6 +164,7 @@ export const TARIFF_OFFERS: TariffOffer[] = [
     calls: '600 minutes',
     sms: '300',
     socialApps: ['whatsapp', 'messenger', 'instagram', 'facebook'],
+    artVariant: 'violet',
   },
   {
     id: 'digimax-25gb',
@@ -153,6 +176,7 @@ export const TARIFF_OFFERS: TariffOffer[] = [
     calls: '1,500 minutes',
     sms: '500',
     socialApps: ['whatsapp', 'messenger', 'instagram', 'youtube', 'facebook', 'tiktok'],
+    artVariant: 'indigo',
   },
   {
     id: 'premium-plus-60gb',
@@ -161,6 +185,7 @@ export const TARIFF_OFFERS: TariffOffer[] = [
     currencySymbol: '₼',
     internet: '60 GB',
     calls: '3,000 minutes',
+    artVariant: 'magenta',
   },
 ];
 
@@ -291,17 +316,119 @@ export const DEMO_BENEFITS: BenefitOffer[] = [
     title: 'Wolt+ Partner Perk',
     category: 'Delivery',
     description: 'Delivery subscription benefit preview for eligible subscribers.',
+    badgeText: 'Partner',
+    artVariant: 'violet',
   },
   {
     id: 'ben-2',
     title: 'Gift Wheel',
     category: 'Rewards',
     description: 'Periodic reward spins accessible through the main account experience.',
+    badgeText: 'Daily spin',
+    artVariant: 'magenta',
   },
   {
     id: 'ben-3',
     title: 'Digital Applications',
     category: 'Services',
     description: 'Unified hub for partner media, cloud, and lifestyle applications.',
+    badgeText: 'Apps',
+    artVariant: 'indigo',
+  },
+];
+
+/**
+ * Kabinetim desktop-only artwork and supplemental catalog data.
+ * Existing arrays above remain untouched so mobile/tablet stays identical.
+ */
+export const KABINETIM_ARTWORK = {
+  wheel: '/images/wheel-art.webp',
+  aiPromo: '/images/ai-promo-art.webp',
+  productsHero: '/images/products-hero-art.webp',
+} as const;
+
+export const KABINETIM_TOP_UP_MONTH = {
+  label: 'Top-ups in December',
+  amount: '0.00 ₼',
+} as const;
+
+export const KABINETIM_TRANSACTIONS: RecentTransaction[] = [
+  {
+    id: 'ktx-1',
+    title: 'Number balance',
+    date: '01 Dec, 18:42',
+    amount: '+8.00 ₼',
+    type: 'credit',
+  },
+  {
+    id: 'ktx-2',
+    title: 'Number balance',
+    date: '15 Nov, 11:08',
+    amount: '+10.00 ₼',
+    type: 'credit',
+  },
+  {
+    id: 'ktx-3',
+    title: 'Gencol8 Monthly Fee',
+    date: '01 Nov, 00:17',
+    amount: '-8.00 ₼',
+    type: 'debit',
+  },
+];
+
+export const KABINETIM_INTERNET_PACKAGES: InternetPackageItem[] = [
+  {
+    id: 'inet-1h',
+    title: '1-hour unlimited',
+    validity: '1 hour',
+    price: 0.99,
+    currencySymbol: '₼',
+    description: 'High-speed unlimited mobile internet for 60 minutes (demo preview).',
+  },
+  {
+    id: 'inet-3h',
+    title: '3-hour pack',
+    validity: '3 hours',
+    price: 1.99,
+    currencySymbol: '₼',
+    description: 'Quick burst data package ideal for video calls and streaming (demo preview).',
+  },
+  {
+    id: 'inet-5gb',
+    title: '5 GB monthly',
+    validity: '30 days',
+    price: 7.9,
+    currencySymbol: '₼',
+    description: 'Additional 5 GB monthly allowance layered on top of Gencol8 (demo preview).',
+  },
+];
+
+export const KABINETIM_DIGITAL_APPS: DigitalAppItem[] = [
+  {
+    id: 'app-wolt',
+    title: 'Wolt+',
+    subtitle: 'Free delivery partner benefit for eligible subscribers',
+    startingPrice: '3.99 ₼',
+    accentFrom: '#009DE0',
+    accentTo: '#5B6BF0',
+    glyph: 'delivery',
+  },
+  {
+    id: 'app-cloud',
+    title: 'Azercell Cloud',
+    subtitle: 'Secure photo and document backup for your line',
+    startingPrice: '1.50 ₼',
+    accentFrom: '#6D35D6',
+    accentTo: '#8E55F0',
+    glyph: 'cloud',
+  },
+  {
+    id: 'app-music',
+    title: 'Music Stream',
+    subtitle: 'Ad-free music listening without using tariff data',
+    startingPrice: '2.99 ₼',
+    accentFrom: '#4B2AA8',
+    accentTo: '#6A9FE6',
+    glyph: 'music',
   },
 ];

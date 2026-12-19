@@ -19,7 +19,7 @@ export function AuthSubmitButton({
       type="submit"
       disabled={loading}
       className={cn(
-        'az-primary-gradient inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold text-white shadow-[0_6px_20px_rgba(128,57,232,0.28)] transition-all active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-70',
+        'az-primary-gradient inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold text-white shadow-[0_6px_20px_rgba(128,57,232,0.28)] transition-all active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-70 min-[1025px]:rounded-full',
         className
       )}
     >

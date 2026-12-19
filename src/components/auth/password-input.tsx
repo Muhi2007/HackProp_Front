@@ -28,7 +28,7 @@ export function PasswordInput({
 
       <div
         className={cn(
-          'flex h-12 w-full items-center overflow-hidden rounded-xl border bg-[var(--bg-input)] transition-colors',
+          'flex h-12 w-full items-center overflow-hidden rounded-xl border bg-[var(--bg-input)] transition-colors min-[1025px]:rounded-full',
           error
             ? 'border-[var(--status-error-border)] focus-within:border-[var(--status-error-bg)] focus-within:ring-2 focus-within:ring-[var(--status-error-bg)]/20'
             : 'border-[var(--border-input)] hover:border-[var(--border-input-hover)] focus-within:border-[var(--accent-primary)] focus-within:ring-2 focus-within:ring-[var(--accent-primary)]/20'

@@ -1,14 +1,6 @@
 import { NavLink } from 'react-router-dom';
-import { Gift, Home, LayoutGrid, MoreHorizontal, Plus } from 'lucide-react';
+import { PRIMARY_NAV_ITEMS } from '../lib/navigation';
 import { cn } from '../lib/utils';
-
-const NAV_ITEMS = [
-  { to: '/', label: 'Home', icon: Home, end: true },
-  { to: '/products', label: 'Products', icon: LayoutGrid, end: false },
-  { to: '/payments', label: 'Payments', icon: Plus, end: false, isPrimary: true },
-  { to: '/benefits', label: 'Benefits', icon: Gift, end: false },
-  { to: '/more', label: 'More', icon: MoreHorizontal, end: false },
-];
 
 export function BottomNavigation() {
   return (
@@ -17,7 +9,7 @@ export function BottomNavigation() {
       className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--border-subtle)] bg-[var(--bg-bottom-nav)] backdrop-blur-md pb-safe min-[1025px]:hidden"
     >
       <div className="mx-auto grid max-w-2xl grid-cols-5 items-end px-2 pt-1.5">
-        {NAV_ITEMS.map(({ to, label, icon: Icon, end, isPrimary }) => {
+        {PRIMARY_NAV_ITEMS.map(({ to, label, icon: Icon, end, isPrimary }) => {
           if (isPrimary) {
             return (
               <NavLink

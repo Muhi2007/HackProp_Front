@@ -17,7 +17,7 @@ export function AppHeader({ showAssistantAvatar = false, pageSubtitle }: AppHead
 
   return (
     <>
-      <header className="az-header-gradient relative overflow-hidden rounded-b-[1.75rem] border-b border-[var(--header-border)] px-4 pb-5 pt-4 sm:px-6 sm:pb-6 sm:pt-5 lg:rounded-[1.5rem] lg:border lg:px-7 lg:py-7">
+      <header className="az-header-gradient relative overflow-hidden rounded-b-[1.75rem] border-b border-[var(--header-border)] px-4 pb-5 pt-4 sm:px-6 sm:pb-6 sm:pt-5 lg:rounded-[1.5rem] lg:border lg:px-7 lg:py-7 min-[1025px]:hidden">
         {/* Flowing technological background image layer with graceful CSS fallback */}
         <ThemeArtwork
           artworkKey="accountHeader"
