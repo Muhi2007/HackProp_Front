@@ -23,11 +23,11 @@ export function AuthSuccessState({
       role="status"
       className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 text-center shadow-[var(--shadow-card)] animate-fade-up"
     >
-      <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[var(--accent-primary)]/20 text-[#C4B5FD]">
+      <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent-text)]">
         <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
       </div>
 
-      <h1 className="mt-4 text-xl font-bold tracking-tight text-white sm:text-2xl">
+      <h1 className="mt-4 text-xl font-bold tracking-tight text-[var(--text-primary)] sm:text-2xl">
         {title}
       </h1>
 
@@ -38,7 +38,7 @@ export function AuthSuccessState({
       <div className="mt-6 space-y-2.5">
         <Link
           to={actionTo}
-          className="az-primary-gradient inline-flex h-12 w-full items-center justify-center rounded-xl px-5 text-sm font-semibold text-white shadow-[0_6px_20px_rgba(128,57,232,0.28)] transition-transform active:scale-[0.99]"
+          className="az-primary-gradient inline-flex h-12 w-full items-center justify-center rounded-xl px-5 text-sm font-semibold text-white shadow-[var(--shadow-accent)] transition-transform active:scale-[0.99]"
         >
           {actionLabel}
         </Link>
@@ -47,7 +47,7 @@ export function AuthSuccessState({
           <button
             type="button"
             onClick={onReset}
-            className="inline-flex h-11 w-full items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] px-5 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:bg-white/[0.08] hover:text-white"
+            className="inline-flex h-11 w-full items-center justify-center rounded-xl border border-[var(--border-card)] bg-[var(--bg-control)] px-5 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-control-hover)] hover:text-[var(--text-primary)]"
           >
             {resetLabel}
           </button>

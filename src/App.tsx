@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { ThemeProvider } from './components/theme-provider';
 import { AssistantPage } from './pages/assistant-page';
 import { BenefitsPage } from './pages/benefits-page';
 import { HomePage } from './pages/home-page';
@@ -22,20 +23,22 @@ function ScrollToTop() {
 
 export default function App() {
   return (
-    <BrowserRouter>
-      <ScrollToTop />
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/products" element={<ProductsPage />} />
-        <Route path="/tariff" element={<TariffPage />} />
-        <Route path="/assistant" element={<AssistantPage />} />
-        <Route path="/payments" element={<PaymentsPage />} />
-        <Route path="/benefits" element={<BenefitsPage />} />
-        <Route path="/more" element={<MorePage />} />
-        <Route path="/login" element={<LoginPage />} />
-        <Route path="/signup" element={<SignupPage />} />
-        <Route path="*" element={<HomePage />} />
-      </Routes>
-    </BrowserRouter>
+    <ThemeProvider>
+      <BrowserRouter>
+        <ScrollToTop />
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/products" element={<ProductsPage />} />
+          <Route path="/tariff" element={<TariffPage />} />
+          <Route path="/assistant" element={<AssistantPage />} />
+          <Route path="/payments" element={<PaymentsPage />} />
+          <Route path="/benefits" element={<BenefitsPage />} />
+          <Route path="/more" element={<MorePage />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/signup" element={<SignupPage />} />
+          <Route path="*" element={<HomePage />} />
+        </Routes>
+      </BrowserRouter>
+    </ThemeProvider>
   );
 }

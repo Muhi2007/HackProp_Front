@@ -37,13 +37,18 @@ export function SocialAppBadge({ appId, size = 'sm', showLabel = false }: Social
   const meta = SOCIAL_APP_META[appId];
   const isMd = size === 'md';
 
+  const isTikTok = appId === 'tiktok';
+  const badgeStyle = isTikTok
+    ? { backgroundColor: 'var(--social-tiktok-bg)', color: 'var(--social-tiktok-color)' }
+    : { backgroundColor: meta.bg, color: meta.color };
+
   if (showLabel) {
     return (
       <span
         className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] px-2.5 py-1 text-xs font-medium text-[var(--text-primary)]"
-        style={{ backgroundColor: meta.bg }}
+        style={{ backgroundColor: isTikTok ? 'var(--social-tiktok-bg)' : meta.bg }}
       >
-        <span style={{ color: meta.color }}>
+        <span style={{ color: isTikTok ? 'var(--social-tiktok-color)' : meta.color }}>
           {renderAppGlyph(appId, 'h-3.5 w-3.5')}
         </span>
         <span className="whitespace-nowrap">{meta.name}</span>
@@ -56,10 +61,10 @@ export function SocialAppBadge({ appId, size = 'sm', showLabel = false }: Social
       title={meta.name}
       aria-label={meta.name}
       className={cn(
-        'inline-flex shrink-0 items-center justify-center rounded-full border border-white/10',
+        'inline-flex shrink-0 items-center justify-center rounded-full border border-[var(--social-badge-border)]',
         isMd ? 'h-8 w-8' : 'h-7 w-7'
       )}
-      style={{ backgroundColor: meta.bg, color: meta.color }}
+      style={badgeStyle}
     >
       {renderAppGlyph(appId, isMd ? 'h-4 w-4' : 'h-3.5 w-3.5')}
     </span>

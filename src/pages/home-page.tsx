@@ -15,6 +15,7 @@ import { AppNavigation } from '../components/app-navigation';
 import { BalanceCard } from '../components/balance-card';
 import { ModalDialog } from '../components/modal-dialog';
 import { RemainingBalanceCard } from '../components/remaining-balance-card';
+import { ThemeArtwork } from '../components/theme-artwork';
 import { DEMO_ACCOUNT, PROMO_SHORTCUTS, QUICK_ACTIONS } from '../lib/mock-data';
 import type { PromoShortcut, QuickActionItem } from '../lib/types';
 
@@ -34,15 +35,13 @@ function renderPromoIcon(id: string) {
 function renderQuickActionIcon(id: string) {
   switch (id) {
     case 'simkredit':
-      return <Wallet className="h-5 w-5 text-[#DDD6FE]" aria-hidden="true" />;
+      return <Wallet className="h-5 w-5 text-[var(--quick-icon-color)]" aria-hidden="true" />;
     case 'buy-internet':
-      return <Wifi className="h-5 w-5 text-[#DDD6FE]" aria-hidden="true" />;
+      return <Wifi className="h-5 w-5 text-[var(--quick-icon-color)]" aria-hidden="true" />;
     default:
-      return <Settings className="h-5 w-5 text-[#DDD6FE]" aria-hidden="true" />;
+      return <Settings className="h-5 w-5 text-[var(--quick-icon-color)]" aria-hidden="true" />;
   }
 }
-
-const QUICK_ACTIONS_BG_SRC = '/src/assets/images/account_header_background_1797668458935.jpg';
 
 export function HomePage() {
   const navigate = useNavigate();
@@ -84,7 +83,7 @@ export function HomePage() {
                   {renderPromoIcon(promo.id)}
                 </span>
                 <div className="mt-3 w-full min-w-0">
-                  <p className="truncate text-sm font-bold text-white">{promo.title}</p>
+                  <p className="truncate text-sm font-bold text-[var(--text-primary)]">{promo.title}</p>
                   <p className="mt-0.5 truncate text-xs text-[var(--text-muted)]">
                     {promo.subtitle}
                   </p>
@@ -94,31 +93,30 @@ export function HomePage() {
           </div>
         </section>
 
-        {/* Quick actions panel reusing account header artwork with darker overlay */}
+        {/* Quick actions panel reusing account header artwork with theme-appropriate overlay */}
         <section
           aria-label="Quick actions"
-          className="relative overflow-hidden rounded-[1.25rem] border border-[var(--border-strong)]/55 bg-[#130D20] p-2 shadow-[var(--shadow-card)]"
+          className="relative overflow-hidden rounded-[1.25rem] border border-[var(--border-strong)]/60 bg-[var(--quick-bg)] p-2 shadow-[var(--shadow-card)]"
         >
-          {/* Decorative flowing wave artwork (reused asset) */}
+          {/* Decorative flowing wave artwork (theme-matched reused asset) */}
           {!quickBgFailed && (
-            <img
-              src={QUICK_ACTIONS_BG_SRC}
-              alt=""
-              aria-hidden="true"
-              referrerPolicy="no-referrer"
-              onError={() => setQuickBgFailed(true)}
-              className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover object-bottom opacity-65 brightness-90 sm:object-center"
+            <ThemeArtwork
+              artworkKey="accountHeader"
+              onErrorFallback={() => setQuickBgFailed(true)}
+              className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover object-bottom sm:object-center"
             />
           )}
 
-          {/* Slightly darker purple readability overlay preserving flowing details */}
+          {/* Theme-specific readability overlay preserving flowing wave details */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#180E2E]/78 via-[#261548]/64 to-[#1A1238]/68"
+            className="pointer-events-none absolute inset-0"
+            style={{ background: 'var(--quick-scrim-1)' }}
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0F0A1A]/28 via-transparent to-[#0F0A1A]/38"
+            className="pointer-events-none absolute inset-0"
+            style={{ background: 'var(--quick-scrim-2)' }}
           />
 
           <div className="relative z-10 grid grid-cols-3 gap-2">
@@ -127,12 +125,12 @@ export function HomePage() {
                 key={action.id}
                 type="button"
                 onClick={() => setActiveQuickAction(action)}
-                className="flex min-h-[74px] flex-col items-center justify-center gap-2 rounded-xl px-2 py-2.5 text-center transition-colors hover:bg-white/10 active:scale-[0.98]"
+                className="flex min-h-[74px] flex-col items-center justify-center gap-2 rounded-xl px-2 py-2.5 text-center transition-colors hover:bg-[var(--quick-hover)] active:scale-[0.98]"
               >
-                <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/10 backdrop-blur-xs">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--quick-icon-border)] bg-[var(--quick-icon-bg)] backdrop-blur-xs">
                   {renderQuickActionIcon(action.id)}
                 </span>
-                <span className="text-xs font-semibold leading-tight text-white">
+                <span className="text-xs font-semibold leading-tight text-[var(--quick-text)]">
                   {action.label}
                 </span>
               </button>
@@ -198,7 +196,7 @@ export function HomePage() {
           <button
             type="button"
             onClick={() => setActiveQuickAction(null)}
-            className="inline-flex min-h-[44px] flex-1 items-center justify-center rounded-xl border border-[var(--border-card)] bg-white/8 px-4 py-2.5 text-sm font-semibold text-white hover:bg-white/14"
+            className="inline-flex min-h-[44px] flex-1 items-center justify-center rounded-xl border border-[var(--border-card)] bg-[var(--bg-control-strong)] px-4 py-2.5 text-sm font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-control-hover)]"
           >
             Close
           </button>
@@ -214,11 +212,11 @@ export function HomePage() {
       >
         <div className="rounded-2xl border border-[var(--border-card)] bg-[var(--bg-card-muted)] p-4">
           <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--accent-primary)]/20 text-[#C4B5FD]">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent-text)]">
               <CreditCard className="h-5 w-5" aria-hidden="true" />
             </span>
             <div>
-              <p className="text-sm font-semibold text-white">Current balance</p>
+              <p className="text-sm font-semibold text-[var(--text-primary)]">Current balance</p>
               <p className="text-xs text-[var(--text-secondary)] tabular-nums">
                 {DEMO_ACCOUNT.mainBalance.toFixed(2)} {DEMO_ACCOUNT.currencySymbol}
               </p>
@@ -241,7 +239,7 @@ export function HomePage() {
           <button
             type="button"
             onClick={() => setTopUpOpen(false)}
-            className="inline-flex min-h-[44px] flex-1 items-center justify-center rounded-xl border border-[var(--border-card)] bg-white/8 px-4 py-2.5 text-sm font-semibold text-white hover:bg-white/14"
+            className="inline-flex min-h-[44px] flex-1 items-center justify-center rounded-xl border border-[var(--border-card)] bg-[var(--bg-control-strong)] px-4 py-2.5 text-sm font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-control-hover)]"
           >
             Close
           </button>

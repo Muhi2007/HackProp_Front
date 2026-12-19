@@ -21,7 +21,7 @@ export function AzercellLogo({ className, size = 'md' }: AzercellLogoProps) {
   return (
     <span
       className={cn(
-        'inline-flex shrink-0 items-center justify-center overflow-hidden border border-white/12 bg-black',
+        'inline-flex shrink-0 items-center justify-center overflow-hidden border border-[var(--logo-border)] bg-black',
         SIZE_CLASSES[size],
         className
       )}

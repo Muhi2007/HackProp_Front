@@ -32,14 +32,14 @@ export function AuthInput({
 
       <div
         className={cn(
-          'flex h-12 w-full items-center overflow-hidden rounded-xl border bg-[#14111C] transition-colors',
+          'flex h-12 w-full items-center overflow-hidden rounded-xl border bg-[var(--bg-input)] transition-colors',
           error
-            ? 'border-rose-400/75 focus-within:border-rose-400 focus-within:ring-2 focus-within:ring-rose-400/20'
-            : 'border-white/12 hover:border-white/22 focus-within:border-[#8039E8] focus-within:ring-2 focus-within:ring-[#8039E8]/25'
+            ? 'border-[var(--status-error-border)] focus-within:border-[var(--status-error-bg)] focus-within:ring-2 focus-within:ring-[var(--status-error-bg)]/20'
+            : 'border-[var(--border-input)] hover:border-[var(--border-input-hover)] focus-within:border-[var(--accent-primary)] focus-within:ring-2 focus-within:ring-[var(--accent-primary)]/20'
         )}
       >
         {prefixText && (
-          <span className="flex h-full shrink-0 items-center border-r border-white/10 bg-white/[0.03] px-3 text-sm font-semibold text-white tabular-nums select-none">
+          <span className="flex h-full shrink-0 items-center border-r border-[var(--border-card)] bg-[var(--bg-input-prefix)] px-3 text-sm font-semibold text-[var(--text-primary)] tabular-nums select-none">
             {prefixText}
           </span>
         )}
@@ -48,7 +48,7 @@ export function AuthInput({
           aria-invalid={Boolean(error)}
           aria-describedby={describedBy}
           className={cn(
-            'h-full w-full min-w-0 bg-transparent px-3.5 text-sm text-white placeholder:text-[var(--text-muted)]/75 focus:outline-none',
+            'h-full w-full min-w-0 bg-transparent px-3.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]/80 focus:outline-none',
             className
           )}
           {...props}
@@ -56,7 +56,7 @@ export function AuthInput({
       </div>
 
       {error ? (
-        <p id={errorId} role="alert" className="text-xs font-medium text-rose-300">
+        <p id={errorId} role="alert" className="text-xs font-medium text-[var(--status-error-text)]">
           {error}
         </p>
       ) : hint ? (

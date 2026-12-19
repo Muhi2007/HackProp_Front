@@ -20,14 +20,14 @@ export function ProductsPage() {
       <div className="space-y-6 px-4 pt-6 sm:px-6 lg:px-0">
         <div>
           <div className="flex items-center justify-between gap-3">
-            <h1 className="text-xl font-extrabold tracking-tight text-white sm:text-2xl">
+            <h1 className="text-xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-2xl">
               Hot offers on tariffs
             </h1>
 
             <button
               type="button"
               onClick={() => setShowAllInfo((prev) => !prev)}
-              className="inline-flex min-h-[38px] items-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3.5 py-1.5 text-xs font-semibold text-[#C4B5FD] transition-colors hover:border-[var(--border-strong)] hover:text-white whitespace-nowrap shrink-0"
+              className="inline-flex min-h-[38px] items-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3.5 py-1.5 text-xs font-semibold text-[var(--accent-text)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--accent-text-strong)] whitespace-nowrap shrink-0"
             >
               {showAllInfo ? 'Showing all' : 'See all'}
             </button>
@@ -40,7 +40,7 @@ export function ProductsPage() {
         {showAllInfo && (
           <div
             role="status"
-            className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-glass-purple)] px-4 py-3 text-sm text-[#EDE9FE]"
+            className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-glass-purple)] px-4 py-3 text-sm text-[var(--accent-text-strong)]"
           >
             Showing all {TARIFF_OFFERS.length} demonstration tariff offers currently available in
             this preview.
@@ -64,29 +64,29 @@ export function ProductsPage() {
           <div className="space-y-4">
             <div className="flex items-center justify-between rounded-2xl border border-[var(--border-card)] bg-[var(--bg-card-muted)] p-4">
               <span className="text-sm font-medium text-[var(--text-secondary)]">Price</span>
-              <span className="text-2xl font-extrabold text-white tabular-nums">
+              <span className="text-2xl font-extrabold text-[var(--text-primary)] tabular-nums">
                 {formatTariffPrice(selectedTariff.price, selectedTariff.currencySymbol)}
               </span>
             </div>
 
             <div className="flex flex-wrap gap-2">
               {selectedTariff.validity && (
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-card)] bg-white/5 px-3 py-1.5 text-xs font-semibold text-white">
-                  <Calendar className="h-3.5 w-3.5 text-[#C4B5FD]" aria-hidden="true" />
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-card)] bg-[var(--bg-control)] px-3 py-1.5 text-xs font-semibold text-[var(--text-primary)]">
+                  <Calendar className="h-3.5 w-3.5 text-[var(--accent-text)]" aria-hidden="true" />
                   <span>{selectedTariff.validity}</span>
                 </span>
               )}
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--accent-primary)]/12 px-3 py-1.5 text-xs font-semibold text-white">
-                <Wifi className="h-3.5 w-3.5 text-[#C4B5FD]" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--accent-soft)] px-3 py-1.5 text-xs font-semibold text-[var(--text-primary)]">
+                <Wifi className="h-3.5 w-3.5 text-[var(--accent-text)]" aria-hidden="true" />
                 <span>{selectedTariff.internet}</span>
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--accent-primary)]/12 px-3 py-1.5 text-xs font-semibold text-white">
-                <PhoneCall className="h-3.5 w-3.5 text-[#C4B5FD]" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--accent-soft)] px-3 py-1.5 text-xs font-semibold text-[var(--text-primary)]">
+                <PhoneCall className="h-3.5 w-3.5 text-[var(--accent-text)]" aria-hidden="true" />
                 <span>{selectedTariff.calls}</span>
               </span>
               {selectedTariff.sms && (
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--accent-primary)]/12 px-3 py-1.5 text-xs font-semibold text-white">
-                  <MessageSquare className="h-3.5 w-3.5 text-[#C4B5FD]" aria-hidden="true" />
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--accent-soft)] px-3 py-1.5 text-xs font-semibold text-[var(--text-primary)]">
+                  <MessageSquare className="h-3.5 w-3.5 text-[var(--accent-text)]" aria-hidden="true" />
                   <span>{selectedTariff.sms} SMS</span>
                 </span>
               )}

@@ -83,7 +83,7 @@ export function SignupPage() {
       ) : (
         <div>
           <div className="mb-6">
-            <h1 className="text-2xl font-bold tracking-tight text-white sm:text-[1.875rem]">
+            <h1 className="text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-[1.875rem]">
               Create your account
             </h1>
             <p className="mt-2 text-sm text-[var(--text-secondary)]">
@@ -160,7 +160,7 @@ export function SignupPage() {
                   onChange={(event) => updateField('acceptTerms', event.target.checked)}
                   aria-invalid={Boolean(errors.acceptTerms)}
                   aria-describedby={errors.acceptTerms ? 'accept-terms-error' : undefined}
-                  className="mt-1 h-4 w-4 shrink-0 appearance-none rounded-[5px] border border-white/25 bg-[#14111C] transition-colors checked:border-[#8039E8] checked:bg-[#8039E8] checked:bg-[url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3.5%208.5L6.5%2011.5L12.5%204.5%22%2F%3E%3C%2Fsvg%3E')] checked:bg-center checked:bg-no-repeat"
+                  className="az-checkbox mt-1 h-4 w-4 shrink-0"
                 />
                 <label
                   htmlFor="accept-terms"
@@ -170,7 +170,7 @@ export function SignupPage() {
                   <button
                     type="button"
                     onClick={() => setLegalDoc('terms')}
-                    className="font-medium text-[#C4B5FD] underline decoration-[#C4B5FD]/40 underline-offset-2 transition-colors hover:text-white"
+                    className="font-medium text-[var(--accent-text)] underline decoration-[var(--accent-text)]/40 underline-offset-2 transition-colors hover:text-[var(--accent-text-strong)]"
                   >
                     Terms of Service
                   </button>{' '}
@@ -178,7 +178,7 @@ export function SignupPage() {
                   <button
                     type="button"
                     onClick={() => setLegalDoc('privacy')}
-                    className="font-medium text-[#C4B5FD] underline decoration-[#C4B5FD]/40 underline-offset-2 transition-colors hover:text-white"
+                    className="font-medium text-[var(--accent-text)] underline decoration-[var(--accent-text)]/40 underline-offset-2 transition-colors hover:text-[var(--accent-text-strong)]"
                   >
                     Privacy Policy
                   </button>
@@ -189,7 +189,7 @@ export function SignupPage() {
                 <p
                   id="accept-terms-error"
                   role="alert"
-                  className="mt-1.5 text-xs font-medium text-rose-300"
+                  className="mt-1.5 text-xs font-medium text-[var(--status-error-text)]"
                 >
                   {errors.acceptTerms}
                 </p>
@@ -209,7 +209,7 @@ export function SignupPage() {
             Already have an account?{' '}
             <Link
               to="/login"
-              className="font-semibold text-[#C4B5FD] transition-colors hover:text-white"
+              className="font-semibold text-[var(--accent-text)] transition-colors hover:text-[var(--accent-text-strong)]"
             >
               Sign in
             </Link>

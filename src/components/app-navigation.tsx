@@ -62,7 +62,7 @@ export function AppNavigation({ children }: AppNavigationProps) {
         className={cn(
           'az-rail-transition hidden min-[1025px]:fixed min-[1025px]:top-0 min-[1025px]:bottom-0 min-[1025px]:left-0 min-[1025px]:right-auto min-[1025px]:z-40 min-[1025px]:flex min-[1025px]:flex-col min-[1025px]:overflow-hidden min-[1025px]:border-r min-[1025px]:border-[var(--border-card)] min-[1025px]:py-5',
           isExpanded
-            ? 'min-[1025px]:w-[244px] min-[1025px]:bg-[#120F1A]/96 min-[1025px]:backdrop-blur-md min-[1025px]:shadow-[18px_0_42px_rgba(0,0,0,0.52)]'
+            ? 'min-[1025px]:w-[244px] min-[1025px]:bg-[var(--bg-sidebar-expanded)] min-[1025px]:backdrop-blur-md min-[1025px]:shadow-[var(--shadow-rail-expanded)]'
             : 'min-[1025px]:w-[72px] min-[1025px]:bg-[var(--bg-sidebar)]'
         )}
       >
@@ -77,7 +77,7 @@ export function AppNavigation({ children }: AppNavigationProps) {
             <AzercellLogo size="md" />
             <span
               className={cn(
-                'az-rail-label whitespace-nowrap text-lg font-extrabold tracking-tight text-white',
+                'az-rail-label whitespace-nowrap text-lg font-extrabold tracking-tight text-[var(--text-primary)]',
                 isExpanded
                   ? 'translate-x-0 opacity-100'
                   : 'pointer-events-none -translate-x-1.5 opacity-0'
@@ -103,8 +103,8 @@ export function AppNavigation({ children }: AppNavigationProps) {
                 cn(
                   'group flex min-h-[46px] items-center rounded-xl border px-3 py-2.5 text-sm font-medium transition-colors overflow-hidden',
                   isActive
-                    ? 'border-[var(--border-strong)] bg-[var(--bg-glass-purple)] text-white'
-                    : 'border-transparent text-[var(--text-secondary)] hover:bg-white/6 hover:text-white'
+                    ? 'border-[var(--border-strong)] bg-[var(--bg-glass-purple)] text-[var(--accent-text-strong)]'
+                    : 'border-transparent text-[var(--text-secondary)] hover:bg-[var(--bg-surface-hover)] hover:text-[var(--text-primary)]'
                 )
               }
             >
@@ -130,7 +130,7 @@ export function AppNavigation({ children }: AppNavigationProps) {
             rel="noopener noreferrer"
             aria-label="Gencol8 tariff details (opens in new tab)"
             title={!isExpanded ? 'Gencol8 details' : undefined}
-            className="flex min-h-[46px] items-center rounded-xl px-3 py-2.5 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:bg-white/6 hover:text-white overflow-hidden"
+            className="flex min-h-[46px] items-center rounded-xl px-3 py-2.5 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-surface-hover)] hover:text-[var(--text-primary)] overflow-hidden"
           >
             <FileText className="h-5 w-5 shrink-0" aria-hidden="true" />
             <span
@@ -151,9 +151,9 @@ export function AppNavigation({ children }: AppNavigationProps) {
             rel="noopener noreferrer"
             aria-label="AI Assistant (opens in new tab)"
             title={!isExpanded ? 'AI Assistant' : undefined}
-            className="az-ai-glow mt-1 flex min-h-[46px] items-center rounded-xl border border-[#A78BFA]/45 bg-[var(--accent-primary)]/22 px-3 py-2.5 text-sm font-semibold text-[#EDE9FE] hover:bg-[var(--accent-primary)]/34 overflow-hidden"
+            className="az-ai-glow mt-1 flex min-h-[46px] items-center rounded-xl border border-[var(--border-strong)] bg-[var(--bg-glass-purple)] px-3 py-2.5 text-sm font-semibold text-[var(--accent-text-strong)] hover:bg-[var(--bg-glass-purple-hover)] overflow-hidden"
           >
-            <Bot className="h-5 w-5 shrink-0 text-white" aria-hidden="true" />
+            <Bot className="h-5 w-5 shrink-0 text-[var(--accent-icon)]" aria-hidden="true" />
             <span
               className={cn(
                 'az-rail-label ml-3.5 whitespace-nowrap',
@@ -181,7 +181,7 @@ export function AppNavigation({ children }: AppNavigationProps) {
             <p className="whitespace-nowrap text-xs font-medium text-[var(--text-muted)]">
               {DEMO_ACCOUNT.accountType} line
             </p>
-            <p className="mt-0.5 whitespace-nowrap text-sm font-semibold text-white tabular-nums">
+            <p className="mt-0.5 whitespace-nowrap text-sm font-semibold text-[var(--text-primary)] tabular-nums">
               {DEMO_ACCOUNT.maskedPhoneNumber}
             </p>
           </div>
@@ -192,7 +192,7 @@ export function AppNavigation({ children }: AppNavigationProps) {
             aria-expanded={isExpanded}
             aria-label={pinnedExpanded ? 'Collapse navigation sidebar' : 'Expand navigation sidebar'}
             title={pinnedExpanded ? 'Collapse navigation' : 'Expand navigation'}
-            className="flex min-h-[44px] w-full items-center rounded-xl border border-[var(--border-card)] bg-white/[0.03] px-3 py-2 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:bg-white/[0.08] hover:text-white overflow-hidden"
+            className="flex min-h-[44px] w-full items-center rounded-xl border border-[var(--border-card)] bg-[var(--bg-control)] px-3 py-2 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-control-hover)] hover:text-[var(--text-primary)] overflow-hidden"
           >
             {pinnedExpanded ? (
               <ChevronLeft className="h-5 w-5 shrink-0" aria-hidden="true" />

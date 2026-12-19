@@ -19,23 +19,23 @@ export function UsageProgress({ metric, tone = 'violet' }: UsageProgressProps) {
 
   const renderIcon = () => {
     if (metric.id === 'social') {
-      return <MessageCircle className="h-5 w-5 text-[#4ADE80]" aria-hidden="true" />;
+      return <MessageCircle className="h-5 w-5 text-[var(--status-success-icon)]" aria-hidden="true" />;
     }
     if (metric.id === 'internet') {
-      return <Wifi className="h-5 w-5 text-[#C4B5FD]" aria-hidden="true" />;
+      return <Wifi className="h-5 w-5 text-[var(--accent-text)]" aria-hidden="true" />;
     }
-    return <PhoneCall className="h-5 w-5 text-[#A5B4FC]" aria-hidden="true" />;
+    return <PhoneCall className="h-5 w-5 text-[var(--accent-icon-indigo)]" aria-hidden="true" />;
   };
 
   return (
     <div className="rounded-[1.35rem] border border-[var(--border-subtle)] bg-[var(--bg-card)] p-4 shadow-[var(--shadow-card)] sm:p-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/8">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--bg-control)]">
             {renderIcon()}
           </span>
           <div className="min-w-0">
-            <h3 className="text-base font-bold text-white">{metric.label}</h3>
+            <h3 className="text-base font-bold text-[var(--text-primary)]">{metric.label}</h3>
             {metric.associatedApps && metric.associatedApps.length > 0 && (
               <div className="mt-1.5">
                 <SocialAppRow apps={metric.associatedApps} size="sm" showLabels />
@@ -45,7 +45,7 @@ export function UsageProgress({ metric, tone = 'violet' }: UsageProgressProps) {
         </div>
 
         <div className="text-right shrink-0">
-          <p className="text-lg font-extrabold text-white tabular-nums whitespace-nowrap">
+          <p className="text-lg font-extrabold text-[var(--text-primary)] tabular-nums whitespace-nowrap">
             {metric.used} {metric.unit}
           </p>
           <p className="text-xs font-medium text-[var(--text-muted)] tabular-nums whitespace-nowrap">
@@ -60,7 +60,7 @@ export function UsageProgress({ metric, tone = 'violet' }: UsageProgressProps) {
         aria-valuenow={metric.used}
         aria-valuemin={0}
         aria-valuemax={metric.total}
-        className="mt-4 h-3 w-full overflow-hidden rounded-full bg-white/10"
+        className="mt-4 h-3 w-full overflow-hidden rounded-full bg-[var(--bg-progress-track)]"
       >
         <div
           className={cn('h-full rounded-full bg-gradient-to-r animate-bar-grow', barGradient)}

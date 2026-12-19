@@ -15,7 +15,7 @@ export function BalanceCard({ onTopUpClick }: BalanceCardProps) {
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0">
           <p className="text-xs font-medium text-[var(--text-secondary)]">Main balance</p>
-          <p className="mt-1 text-3xl font-extrabold tracking-tight text-white tabular-nums sm:text-4xl">
+          <p className="mt-1 text-3xl font-extrabold tracking-tight text-[var(--text-primary)] tabular-nums sm:text-4xl">
             {formatCurrency(DEMO_ACCOUNT.mainBalance, DEMO_ACCOUNT.currencySymbol)}
           </p>
         </div>
@@ -26,7 +26,7 @@ export function BalanceCard({ onTopUpClick }: BalanceCardProps) {
             onClick={onTopUpClick}
             aria-label="Add balance"
             title="Add balance"
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-glass-purple)] text-[#DDD6FE] transition-colors hover:bg-[var(--bg-glass-purple-hover)] hover:text-white"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-glass-purple)] text-[var(--accent-text-soft)] transition-colors hover:bg-[var(--bg-glass-purple-hover)] hover:text-[var(--accent-text-strong)]"
           >
             <PlusCircle className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -48,18 +48,18 @@ export function BalanceCard({ onTopUpClick }: BalanceCardProps) {
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`View ${CURRENT_TARIFF.name} tariff details in a new tab`}
-        className="group mt-5 flex items-center justify-between gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-muted)] p-4 transition-colors hover:border-[var(--border-strong)] hover:bg-[#1E192A]"
+        className="group mt-5 flex items-center justify-between gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-muted)] p-4 transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--bg-card-muted-hover)]"
       >
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[var(--text-secondary)]">
             <span>Current tariff</span>
             <span aria-hidden="true">·</span>
-            <span className="inline-flex items-center gap-1 text-[#C4B5FD]">
+            <span className="inline-flex items-center gap-1 text-[var(--accent-text)]">
               <span>Details</span>
               <ExternalLink className="h-3 w-3" aria-hidden="true" />
             </span>
           </div>
-          <p className="mt-1 truncate text-lg font-bold tracking-tight text-white">
+          <p className="mt-1 truncate text-lg font-bold tracking-tight text-[var(--text-primary)]">
             {CURRENT_TARIFF.name}
           </p>
           <p className="mt-0.5 text-xs text-[var(--text-muted)] tabular-nums">
@@ -67,7 +67,7 @@ export function BalanceCard({ onTopUpClick }: BalanceCardProps) {
           </p>
         </div>
 
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/5 text-[var(--text-secondary)] transition-colors group-hover:bg-[var(--accent-primary)]/25 group-hover:text-white">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--bg-control)] text-[var(--text-secondary)] transition-colors group-hover:bg-[var(--bg-glass-purple-hover)] group-hover:text-[var(--accent-text-strong)]">
           <ChevronRight className="h-5 w-5" aria-hidden="true" />
         </span>
       </a>

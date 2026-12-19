@@ -28,10 +28,10 @@ export function PasswordInput({
 
       <div
         className={cn(
-          'flex h-12 w-full items-center overflow-hidden rounded-xl border bg-[#14111C] transition-colors',
+          'flex h-12 w-full items-center overflow-hidden rounded-xl border bg-[var(--bg-input)] transition-colors',
           error
-            ? 'border-rose-400/75 focus-within:border-rose-400 focus-within:ring-2 focus-within:ring-rose-400/20'
-            : 'border-white/12 hover:border-white/22 focus-within:border-[#8039E8] focus-within:ring-2 focus-within:ring-[#8039E8]/25'
+            ? 'border-[var(--status-error-border)] focus-within:border-[var(--status-error-bg)] focus-within:ring-2 focus-within:ring-[var(--status-error-bg)]/20'
+            : 'border-[var(--border-input)] hover:border-[var(--border-input-hover)] focus-within:border-[var(--accent-primary)] focus-within:ring-2 focus-within:ring-[var(--accent-primary)]/20'
         )}
       >
         <input
@@ -40,7 +40,7 @@ export function PasswordInput({
           aria-invalid={Boolean(error)}
           aria-describedby={error ? errorId : undefined}
           className={cn(
-            'h-full w-full min-w-0 bg-transparent pl-3.5 pr-2 text-sm text-white placeholder:text-[var(--text-muted)]/75 focus:outline-none',
+            'h-full w-full min-w-0 bg-transparent pl-3.5 pr-2 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]/80 focus:outline-none',
             className
           )}
           {...props}
@@ -51,7 +51,7 @@ export function PasswordInput({
           onClick={() => setVisible((prev) => !prev)}
           aria-label={visible ? 'Hide password' : 'Show password'}
           aria-pressed={visible}
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-[var(--text-muted)] transition-colors hover:text-white"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-[var(--text-muted)] transition-colors hover:text-[var(--text-primary)]"
         >
           {visible ? (
             <EyeOff className="h-4 w-4" aria-hidden="true" />
@@ -62,7 +62,7 @@ export function PasswordInput({
       </div>
 
       {error && (
-        <p id={errorId} role="alert" className="text-xs font-medium text-rose-300">
+        <p id={errorId} role="alert" className="text-xs font-medium text-[var(--status-error-text)]">
           {error}
         </p>
       )}

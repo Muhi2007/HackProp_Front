@@ -8,6 +8,8 @@ import {
 } from '../lib/mock-data';
 import type { ChatMessage } from '../lib/types';
 import { cn, formatTimeShort } from '../lib/utils';
+import { ThemeArtwork } from './theme-artwork';
+import { ThemeToggle } from './theme-toggle';
 
 export function ChatInterface() {
   const [messages, setMessages] = useState<ChatMessage[]>(() => [
@@ -78,35 +80,56 @@ export function ChatInterface() {
 
   return (
     <div className="flex h-dvh flex-col bg-[var(--bg-main)] text-[var(--text-primary)]">
-      <header className="az-header-gradient shrink-0 border-b border-white/10 px-4 py-3.5 sm:px-6">
-        <div className="mx-auto flex max-w-4xl items-center justify-between gap-3">
+      <header className="az-header-gradient relative shrink-0 overflow-hidden border-b border-[var(--header-border)] px-4 py-4 sm:px-6 sm:py-5">
+        {/* Custom AI Assistant dark/light header artwork confined strictly to the banner */}
+        <ThemeArtwork
+          artworkKey="assistantHeader"
+          className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover object-right opacity-95"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{ background: 'var(--assistant-scrim-1)' }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{ background: 'var(--assistant-scrim-2)' }}
+        />
+
+        <div className="relative z-10 mx-auto flex max-w-4xl items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
             <Link
               to="/"
               aria-label="Back to Home"
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/25 bg-white/12 text-white transition-colors hover:bg-white/22"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[var(--header-btn-border)] bg-[var(--header-btn-bg)] text-[var(--header-text)] backdrop-blur-xs transition-colors hover:bg-[var(--header-btn-hover)]"
             >
               <ArrowLeft className="h-5 w-5" aria-hidden="true" />
             </Link>
 
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/35 bg-white text-[#5B2FD6] shadow-sm">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[var(--header-btn-border)] bg-[var(--header-avatar-bg)] text-[var(--header-avatar-text)] shadow-sm">
               <Bot className="h-5 w-5" aria-hidden="true" />
             </div>
 
             <div className="min-w-0">
-              <h1 className="truncate text-base font-bold text-white sm:text-lg">
+              <h1 className="truncate text-base font-bold text-[var(--header-text)] sm:text-lg">
                 Azercell AI Assistant
               </h1>
-              <p className="text-xs font-medium text-white/85">Demo mode · Simulated replies</p>
+              <p className="truncate text-xs font-medium text-[var(--header-text-muted)]">
+                Demo mode · Simulated replies
+              </p>
             </div>
           </div>
 
-          <Link
-            to="/"
-            className="hidden min-h-[40px] items-center rounded-full border border-white/25 bg-white/12 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-white/22 whitespace-nowrap sm:inline-flex"
-          >
-            Home
-          </Link>
+          <div className="flex shrink-0 items-center gap-2">
+            <ThemeToggle variant="header" />
+            <Link
+              to="/"
+              className="hidden min-h-[40px] items-center rounded-full border border-[var(--header-btn-border)] bg-[var(--header-btn-bg)] px-4 py-2 text-xs font-semibold text-[var(--header-text)] backdrop-blur-xs transition-colors hover:bg-[var(--header-btn-hover)] whitespace-nowrap sm:inline-flex"
+            >
+              Home
+            </Link>
+          </div>
         </div>
       </header>
 
@@ -125,7 +148,7 @@ export function ChatInterface() {
                 {!isUser && (
                   <span
                     aria-hidden="true"
-                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[#C4B5FD]"
+                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--accent-text)] shadow-xs"
                   >
                     <Bot className="h-4 w-4" />
                   </span>
@@ -136,14 +159,14 @@ export function ChatInterface() {
                     'max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed whitespace-pre-line sm:max-w-[75%]',
                     isUser
                       ? 'az-primary-gradient rounded-br-md text-white shadow-[var(--shadow-accent)]'
-                      : 'rounded-bl-md border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-primary)]'
+                      : 'rounded-bl-md border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-primary)] shadow-[var(--shadow-card)]'
                   )}
                 >
                   <p>{message.content}</p>
                   <p
                     className={cn(
                       'mt-1.5 text-[11px] tabular-nums',
-                      isUser ? 'text-white/75 text-right' : 'text-[var(--text-muted)]'
+                      isUser ? 'text-white/80 text-right' : 'text-[var(--text-muted)]'
                     )}
                   >
                     {message.timestamp}
@@ -153,7 +176,7 @@ export function ChatInterface() {
                 {isUser && (
                   <span
                     aria-hidden="true"
-                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--accent-primary)]/25 text-white"
+                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--bg-glass-purple)] text-[var(--accent-text-strong)] border border-[var(--border-strong)]"
                   >
                     <User className="h-4 w-4" />
                   </span>
@@ -166,14 +189,14 @@ export function ChatInterface() {
             <div className="flex items-end gap-2.5" aria-live="polite" aria-label="Assistant is typing">
               <span
                 aria-hidden="true"
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[#C4B5FD]"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--accent-text)]"
               >
                 <Bot className="h-4 w-4" />
               </span>
-              <div className="flex items-center gap-1.5 rounded-2xl rounded-bl-md border border-[var(--border-subtle)] bg-[var(--bg-card)] px-4 py-3.5">
-                <span className="typing-dot h-2 w-2 rounded-full bg-[#C4B5FD]" />
-                <span className="typing-dot h-2 w-2 rounded-full bg-[#C4B5FD]" />
-                <span className="typing-dot h-2 w-2 rounded-full bg-[#C4B5FD]" />
+              <div className="flex items-center gap-1.5 rounded-2xl rounded-bl-md border border-[var(--border-subtle)] bg-[var(--bg-card)] px-4 py-3.5 shadow-[var(--shadow-card)]">
+                <span className="typing-dot h-2 w-2 rounded-full bg-[var(--accent-icon)]" />
+                <span className="typing-dot h-2 w-2 rounded-full bg-[var(--accent-icon)]" />
+                <span className="typing-dot h-2 w-2 rounded-full bg-[var(--accent-icon)]" />
               </div>
             </div>
           )}
@@ -182,7 +205,7 @@ export function ChatInterface() {
         </div>
       </div>
 
-      <footer className="shrink-0 border-t border-[var(--border-subtle)] bg-[#0F0D14] px-4 pt-3 pb-safe-lg sm:px-6">
+      <footer className="shrink-0 border-t border-[var(--border-subtle)] bg-[var(--bg-footer)] px-4 pt-3 pb-safe-lg sm:px-6">
         <div className="mx-auto max-w-4xl">
           <div className="mb-3 flex flex-wrap gap-2">
             {ASSISTANT_SUGGESTIONS.map((suggestion) => (
@@ -191,7 +214,7 @@ export function ChatInterface() {
                 type="button"
                 disabled={isTyping}
                 onClick={() => void handleSend(suggestion)}
-                className="inline-flex min-h-[36px] items-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-glass-purple)] px-3.5 py-1.5 text-xs font-medium text-[#EDE9FE] transition-colors hover:bg-[var(--bg-glass-purple-hover)] disabled:opacity-50"
+                className="inline-flex min-h-[36px] items-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-glass-purple)] px-3.5 py-1.5 text-xs font-medium text-[var(--accent-text-strong)] transition-colors hover:bg-[var(--bg-glass-purple-hover)] disabled:opacity-50"
               >
                 {suggestion}
               </button>
@@ -220,7 +243,7 @@ export function ChatInterface() {
               }}
               onKeyDown={handleKeyDown}
               placeholder="Type a message..."
-              className="min-h-[46px] flex-1 resize-none rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-4 py-3 text-sm leading-snug text-white placeholder:text-[var(--text-muted)] focus:border-[var(--border-strong)] focus:outline-none"
+              className="min-h-[46px] flex-1 resize-none rounded-2xl border border-[var(--border-input)] bg-[var(--bg-input)] px-4 py-3 text-sm leading-snug text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)] focus:outline-none"
             />
             <button
               type="submit"

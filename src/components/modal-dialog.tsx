@@ -45,7 +45,7 @@ export function ModalDialog({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 backdrop-blur-sm sm:items-center sm:p-4"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-[var(--bg-overlay)] backdrop-blur-sm sm:items-center sm:p-4"
       onClick={onClose}
       role="presentation"
     >
@@ -56,7 +56,7 @@ export function ModalDialog({
         aria-describedby={description ? descriptionId : undefined}
         onClick={(event) => event.stopPropagation()}
         className={cn(
-          'relative w-full max-w-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-primary)] shadow-2xl animate-fade-up',
+          'relative w-full max-w-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-primary)] shadow-[var(--shadow-modal)] animate-fade-up',
           variant === 'sheet'
             ? 'rounded-t-3xl p-5 pb-safe-lg sm:rounded-3xl sm:p-6'
             : 'mx-4 rounded-3xl p-5 sm:mx-0 sm:p-6'
@@ -65,12 +65,12 @@ export function ModalDialog({
         {variant === 'sheet' && (
           <div
             aria-hidden="true"
-            className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-white/20 sm:hidden"
+            className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-[var(--bg-sheet-handle)] sm:hidden"
           />
         )}
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
-            <h2 id={titleId} className="text-lg font-bold tracking-tight text-white">
+            <h2 id={titleId} className="text-lg font-bold tracking-tight text-[var(--text-primary)]">
               {title}
             </h2>
             {description && (
@@ -86,7 +86,7 @@ export function ModalDialog({
             type="button"
             onClick={onClose}
             aria-label="Close dialog"
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[var(--border-card)] bg-white/5 text-[var(--text-secondary)] transition-colors hover:bg-white/10 hover:text-white"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[var(--border-card)] bg-[var(--bg-control)] text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-control-hover)] hover:text-[var(--text-primary)]"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>

@@ -6,18 +6,18 @@ interface PasswordStrengthProps {
 }
 
 const SEGMENT_COLORS: Record<number, string> = {
-  1: 'bg-rose-400',
-  2: 'bg-amber-400',
-  3: 'bg-[#8039E8]',
-  4: 'bg-emerald-400',
+  1: 'bg-[var(--status-error-bg)]',
+  2: 'bg-[var(--status-warning-bg)]',
+  3: 'bg-[var(--accent-primary)]',
+  4: 'bg-[var(--status-success-bg)]',
 };
 
 const LABEL_COLORS: Record<number, string> = {
   0: 'text-[var(--text-muted)]',
-  1: 'text-rose-300',
-  2: 'text-amber-300',
-  3: 'text-[#C4B5FD]',
-  4: 'text-emerald-300',
+  1: 'text-[var(--status-error-text)]',
+  2: 'text-[var(--status-warning-text)]',
+  3: 'text-[var(--accent-text)]',
+  4: 'text-[var(--status-success-text)]',
 };
 
 export function PasswordStrength({ password }: PasswordStrengthProps) {
@@ -45,7 +45,7 @@ export function PasswordStrength({ password }: PasswordStrengthProps) {
             key={index}
             className={cn(
               'h-1.5 rounded-full transition-colors',
-              index <= score ? SEGMENT_COLORS[score] : 'bg-white/10'
+              index <= score ? SEGMENT_COLORS[score] : 'bg-[var(--bg-progress-track)]'
             )}
           />
         ))}

@@ -80,7 +80,7 @@ export function LoginPage() {
       ) : (
         <div>
           <div className="mb-7">
-            <h1 className="text-2xl font-bold tracking-tight text-white sm:text-[1.875rem]">
+            <h1 className="text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-[1.875rem]">
               Welcome back
             </h1>
             <p className="mt-2 text-sm text-[var(--text-secondary)]">
@@ -116,7 +116,7 @@ export function LoginPage() {
                   type="checkbox"
                   checked={values.rememberMe}
                   onChange={(event) => updateField('rememberMe', event.target.checked)}
-                  className="h-4 w-4 shrink-0 appearance-none rounded-[5px] border border-white/25 bg-[#14111C] transition-colors checked:border-[#8039E8] checked:bg-[#8039E8] checked:bg-[url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3.5%208.5L6.5%2011.5L12.5%204.5%22%2F%3E%3C%2Fsvg%3E')] checked:bg-center checked:bg-no-repeat"
+                  className="az-checkbox h-4 w-4 shrink-0"
                 />
                 <span>Remember me</span>
               </label>
@@ -124,7 +124,7 @@ export function LoginPage() {
               <button
                 type="button"
                 onClick={() => setForgotOpen(true)}
-                className="inline-flex min-h-[36px] items-center text-sm font-medium text-[#C4B5FD] transition-colors hover:text-white"
+                className="inline-flex min-h-[36px] items-center text-sm font-medium text-[var(--accent-text)] transition-colors hover:text-[var(--accent-text-strong)]"
               >
                 Forgot password?
               </button>
@@ -143,7 +143,7 @@ export function LoginPage() {
             Don&apos;t have an account?{' '}
             <Link
               to="/signup"
-              className="font-semibold text-[#C4B5FD] transition-colors hover:text-white"
+              className="font-semibold text-[var(--accent-text)] transition-colors hover:text-[var(--accent-text-strong)]"
             >
               Create one
             </Link>
